@@ -1,0 +1,49 @@
+# Configurable Retail Lending Compliance Policy for AgentiFi
+policy_version: "1.0.0"
+
+emi_calculation:
+  default_annual_interest_rate_percent: 12.0
+
+mandatory_fields:
+  - full_name
+  - age
+  - monthly_income
+  - loan_amount_requested
+  - loan_term_months
+  - employment_type
+
+applicant:
+  min_age: 21
+  max_age: 65
+  min_monthly_income: 25000.0
+  min_credit_score: 600
+  review_credit_score: 680
+
+foir:
+  # FOIR = (Existing EMI + Proposed EMI) / Monthly Income * 100
+  warning_foir_percent: 50.0
+  max_foir_percent: 60.0
+
+credit_risk:
+  review_risk_score: 55.0
+  max_risk_score: 80.0
+  disallowed_levels:
+    - CRITICAL
+  review_levels:
+    - HIGH
+
+fraud_risk:
+  review_fraud_score: 45.0
+  max_fraud_score: 75.0
+  disallowed_levels:
+    - CRITICAL
+  review_levels:
+    - HIGH
+
+document_verification:
+  mandatory_documents:
+    - identity_proof
+    - income_proof
+    - bank_statement
+  fail_on_verification_failure: true
+  review_on_incomplete: true

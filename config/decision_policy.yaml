@@ -1,0 +1,35 @@
+# Configurable Deterministic Loan Decision Policy for AgentiFi
+policy_version: "1.0.0"
+
+defaults:
+  annual_interest_rate_percent: 12.0
+  require_human_authorization_for_approval: true
+
+fraud_policy:
+  # Action when fraud risk is HIGH or suspicious: MANUAL_REVIEW or REJECTED
+  high_fraud_action: "MANUAL_REVIEW"
+  high_fraud_score_threshold: 45.0
+  # Action when fraud risk is CRITICAL or exceeds reject threshold: REJECTED or MANUAL_REVIEW
+  critical_fraud_action: "REJECTED"
+  critical_fraud_score_threshold: 75.0
+
+credit_policy:
+  high_credit_risk_action: "MANUAL_REVIEW"
+  critical_credit_risk_action: "REJECTED"
+  high_risk_score_threshold: 55.0
+  critical_risk_score_threshold: 80.0
+
+document_policy:
+  missing_documents_action: "PENDING_DOCUMENTS"
+  verification_failed_action: "REJECTED"
+  discrepancy_action: "MANUAL_REVIEW"
+
+human_authorization:
+  # Roles allowed to issue a binding human decision
+  authorized_roles:
+    - UNDERWRITER
+    - SENIOR_UNDERWRITER
+    - CREDIT_MANAGER
+    - COMPLIANCE_OFFICER
+    - ADMIN
+  allow_override_of_mandatory_compliance_failure: false
