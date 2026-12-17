@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.local
+node_modules/
+.ipynb_checkpoints/
+data/processed/cases.json
