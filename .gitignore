@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Frontend / Node
+node_modules/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Local data, generated PDFs, uploads, logs, local DBs
+data/processed/cases.json
+data/sanctions/
+generated_pdfs/
+uploads/
+tmp/
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
